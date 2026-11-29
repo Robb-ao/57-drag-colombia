@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>+57 Drag Colombia — Un reality de drag con sello colombiano</title>
+
+  <!-- Tipografías del Design System -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,800&family=Raleway:wght@400;600;700&family=Source+Code+Pro:wght@500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Hoja de estilos base -->
+  <link rel="stylesheet" href="css/DragStyles.css" />
+</head>
+<body>
+  <!-- 1. Navbar superior -->
+  <header id="drag-navbar">
+    <a href="#inicio" class="t-title-lg">+57 Drag Colombia</a>
+    <nav aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="DragReinas.html">Reinas</a>
+      <a href="DragEpisodios.html">Episodios</a>
+      <a href="DragPartners.html">Partners</a>
+      <a href="DragAcercaDe.html">Acerca de</a>
+    </nav>
+    <span class="drag-badge-pill t-label-sm">Próximamente</span>
+  </header>
+
+  <main id="inicio">
+    <!-- 2. Hero con Slider (Banner + Video silenciado en bucle) -->
+    <section aria-label="Portada principal">
+      <h1 class="t-display-lg">Un reality de drag con sello colombiano</h1>
+      <p class="t-body-lg">Estreno previsto: marzo o abril de 2027.</p>
+      <div id="hero-slider">
+        <!-- Aquí alternaremos el banner gráfico y el video teaser -->
+      </div>
+    </section>
+
+    <!-- 3. Sección Reinas (4 tarjetas rotativas) -->
+    <section id="reinas" class="drag-section drag-container">
+      <h2 class="t-headline-lg">Reinas</h2>
+      <div id="reinas-grid" class="drag-grid drag-grid-4"></div>
+      <a href="DragReinas.html" class="t-label-lg">Ver todas</a>
+    </section>
+
+    <!-- 4. Sección Episodios (Estado promocional "Próximamente") -->
+    <section id="episodios" class="drag-section drag-container">
+      <h2 class="t-headline-lg">Episodios</h2>
+      <span class="drag-badge-pill t-label-sm">Próximamente</span>
+      <div id="episodios-preview"></div>
+      <a href="DragEpisodios.html" class="t-label-lg">Ver todos</a>
+    </section>
+
+    <!-- 5. Sección Partners (2 columnas con borde dorado fino) -->
+    <section id="partners" class="drag-section drag-container">
+      <h2 class="t-headline-lg">Partners</h2>
+      <div id="partners-grid" class="drag-grid drag-grid-2"></div>
+      <a href="DragPartners.html" class="t-label-lg">Ver todos</a>
+    </section>
+  </main>
+
+  <!-- 6. Footer horizontal -->
+  <footer id="drag-footer" class="drag-container">
+    <a href="#inicio" class="t-title-md">+57 Drag Colombia</a>
+    <div id="footer-social"></div>
+    <nav aria-label="Enlaces legales">
+      <a href="TerminosYCondiciones.html">Términos y condiciones</a>
+      <a href="PoliticaDePrivacidad.html">Política de privacidad</a>
+    </nav>
+  </footer>
+
+  <!-- Módulos JS (los iremos creando paso a paso) -->
+  <script src="js/DragUtils.js" defer></script>
+</body>
+</html>

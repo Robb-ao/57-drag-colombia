@@ -1,8 +1,6 @@
-
-
 const DragUtils = {
     /**
-     * Devuelve una copia mezclada aleatoriamente de un arreglo
+     * Devuelve una copia mezclada aleatoriamente de un arreglo.
      */
     mezclarLista(items) {
         if (!Array.isArray(items)) return [];
@@ -34,6 +32,35 @@ const DragUtils = {
         if (!modal) return;
         modal.hidden = !mostrar;
         modal.setAttribute("aria-hidden", String(!mostrar));
+    },
+
+    /**
+     * Escapa texto plano para insertarlo de forma segura en HTML.
+     */
+    escaparHTML(texto = "") {
+        return String(texto)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    },
+
+    /**
+     * Renderiza un arreglo de elementos en un contenedor del DOM.
+     */
+    renderizarEn(contenedorSelector, items, plantillaFn, vacioHTML = "") {
+        const contenedor = typeof contenedorSelector === "string"
+            ? document.querySelector(contenedorSelector)
+            : contenedorSelector;
+        if (!contenedor) return;
+
+        if (!Array.isArray(items) || items.length === 0) {
+            contenedor.innerHTML = vacioHTML;
+            return;
+        }
+
+        contenedor.innerHTML = items.map(plantillaFn).join("");
     }
 };
 

@@ -1,102 +1,136 @@
+(() => {
+    const DRAG_DATA = {
+        reinas: [
+            {
+                nombre: "Reina del Caribe",
+                region: "Región Caribe",
+                estilo: "Glamour tropical y brillo escénico",
+                imagen: "assets/Logo_+57_Drag_Colombia.jpeg",
+                url: "DragReinas.html",
+            },
+            {
+                nombre: "Reina de los Andes",
+                region: "Región Andina",
+                estilo: "Alta costura y elegancia teatral",
+                imagen: "assets/Logo_+57_Drag_Colombia.jpeg",
+                url: "DragReinas.html",
+            },
+            {
+                nombre: "Reina del Pacífico",
+                region: "Región Pacífica",
+                estilo: "Ritmo, presencia y poder visual",
+                imagen: "assets/Logo_+57_Drag_Colombia.jpeg",
+                url: "DragReinas.html",
+            },
+            {
+                nombre: "Reina de la Amazonía",
+                region: "Amazonía y Orinoquía",
+                estilo: "Fantasía orgánica y color vibrante",
+                imagen: "assets/Logo_+57_Drag_Colombia.jpeg",
+                url: "DragReinas.html",
+            },
+        ],
 
-const DragCard = {
-    /**
-     * Crea una tarjeta de Reina con foto, nombre y acciones de presentación/detalle.
-     */
-    crearReinaCard(reina) {
-        const article = document.createElement("article");
-        article.className = "drag-card-elevated";
-        article.style.padding = "16px";
+        episodios: [
+            {
+                numero: "EPISODIO 01",
+                titulo: "Bienvenida al Escenario +57",
+                sinopsis: "Las primeras reinas pisan la pasarela y presentan su sello colombiano.",
+                estado: "Estreno 2027",
+                imagen: "assets/hero-key-art.jpg",
+                url: "DragEpisodios.html",
+            },
+            {
+                numero: "EPISODIO 02",
+                titulo: "Corona Dorada y Alta Costura",
+                sinopsis: "Reto de diseño con raíces regionales y pasarela de alto impacto.",
+                estado: "Próximamente",
+                imagen: "assets/hero-key-art.jpg",
+                url: "DragEpisodios.html",
+            },
+        ],
 
-        const foto = reina.foto || "assets/reina-placeholder.jpg";
-        const nombre = reina.nombre || "Reina +57";
-        const ciudad = reina.ciudad || "Colombia";
+        partners: [
+            {
+                rol: "ALIANZA CREATIVA",
+                nombre: "Colectivo Escénico +57",
+                descripcion: "Dirección artística, vestuario y producción visual del formato.",
+                url: "DragPartners.html",
+            },
+            {
+                rol: "COMUNIDAD & DIFUSIÓN",
+                nombre: "Canal Oficial +57 Drag",
+                descripcion: "Transmisiones especiales, adelantos y contenido detrás de cámaras.",
+                url: "DragPartners.html",
+            },
+        ],
+    };
 
-        article.innerHTML = `
-      <img
-        src="${foto}"
-        alt="${nombre} — ${ciudad}"
-        style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; margin-bottom: 12px;"
-      />
-      <h3 class="t-title-lg" style="margin: 0 0 4px;">${nombre}</h3>
-      <p class="t-mono-sm" style="color: var(--gold-bright); margin: 0 0 12px;">${ciudad}</p>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <button
-          type="button"
-          class="drag-btn-primary"
-          data-accion="presentacion"
-          data-reina-id="${reina.id || ""}"
-        >
-          Ver presentación
-        </button>
-        <button
-          type="button"
-          class="drag-badge-pill t-label-sm"
-          data-accion="detalle"
-          data-reina-id="${reina.id || ""}"
-          style="cursor: pointer;"
-        >
-          Ver detalle
-        </button>
-      </div>
+    function plantillaReina(reina) {
+        const { escaparHTML } = DragUtils;
+        return `
+      <article class="drag-card drag-reina-card">
+        <a href="${escaparHTML(reina.url)}" class="drag-card-link">
+          <div class="drag-card-media">
+            <img
+              src="${escaparHTML(reina.imagen)}"
+              alt="${escaparHTML(reina.nombre)}"
+              loading="lazy"
+            />
+          </div>
+          <div class="drag-card-body">
+            <span class="drag-card-tag">${escaparHTML(reina.region)}</span>
+            <h3 class="drag-card-title">${escaparHTML(reina.nombre)}</h3>
+            <p class="drag-card-text">${escaparHTML(reina.estilo)}</p>
+          </div>
+        </a>
+      </article>
     `;
-
-        return article;
-    },
-
-    /**
-     * Renderiza una lista de reinas en un contenedor (opcionalmente mezclada y limitada).
-     */
-    renderReinas(contenedorId, reinas, { aleatorio = true, limite = null } = {}) {
-        const contenedor = document.getElementById(contenedorId);
-        if (!contenedor || !Array.isArray(reinas)) return;
-
-        let lista = aleatorio ? DragUtils.mezclarLista(reinas) : [...reinas];
-        if (typeof limite === "number" && limite > 0) {
-            lista = lista.slice(0, limite);
-        }
-
-        contenedor.innerHTML = "";
-        lista.forEach((reina) => {
-            contenedor.appendChild(this.crearReinaCard(reina));
-        });
-    },
-
-    /**
-     * Crea una tarjeta de Partner horizontal con borde dorado fino:
-     * imagen cuadrada a la izquierda, título en fucsia, descripción y categoría/ciudad en dorado.
-     */
-    crearPartnerCard(partner) {
-        const article = document.createElement("article");
-        article.className = "drag-partner-card";
-
-        const logo = partner.logo || "assets/partner-placeholder.jpg";
-        const nombre = partner.nombre || "Partner Oficial";
-        const descripcion = partner.descripcion || "";
-        const meta = partner.meta || "Colombia";
-
-        article.innerHTML = `
-      <img src="${logo}" alt="${nombre}" class="drag-partner-card__thumb" />
-      <div>
-        <h3 class="t-title-md drag-partner-card__title">${nombre}</h3>
-        <p class="t-body-md drag-partner-card__desc">${descripcion}</p>
-        <p class="t-mono-sm drag-partner-card__meta">${meta}</p>
-      </div>
-    `;
-
-        return article;
-    },
-
-    /**
-     * Renderiza una lista de partners en un contenedor.
-     */
-    renderPartners(contenedorId, partners) {
-        const contenedor = document.getElementById(contenedorId);
-        if (!contenedor || !Array.isArray(partners)) return;
-
-        contenedor.innerHTML = "";
-        partners.forEach((partner) => {
-            contenedor.appendChild(this.crearPartnerCard(partner));
-        });
     }
-};
+
+    function plantillaEpisodio(ep) {
+        const { escaparHTML } = DragUtils;
+        return `
+      <article class="drag-card drag-episodio-card">
+        <a href="${escaparHTML(ep.url)}" class="drag-card-link drag-episodio-inner">
+          <div class="drag-card-media drag-episodio-media">
+            <img
+              src="${escaparHTML(ep.imagen)}"
+              alt="${escaparHTML(ep.titulo)}"
+              loading="lazy"
+            />
+          </div>
+          <div class="drag-card-body">
+            <span class="drag-card-tag">${escaparHTML(ep.numero)} · ${escaparHTML(ep.estado)}</span>
+            <h3 class="drag-card-title">${escaparHTML(ep.titulo)}</h3>
+            <p class="drag-card-text">${escaparHTML(ep.sinopsis)}</p>
+          </div>
+        </a>
+      </article>
+    `;
+    }
+
+    function plantillaPartner(partner) {
+        const { escaparHTML } = DragUtils;
+        return `
+      <article class="drag-card drag-partner-card">
+        <a href="${escaparHTML(partner.url)}" class="drag-card-link">
+          <div class="drag-card-body">
+            <span class="drag-card-tag">${escaparHTML(partner.rol)}</span>
+            <h3 class="drag-card-title">${escaparHTML(partner.nombre)}</h3>
+            <p class="drag-card-text">${escaparHTML(partner.descripcion)}</p>
+          </div>
+        </a>
+      </article>
+    `;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        if (typeof DragUtils === "undefined") return;
+
+        const reinasDestacadas = DragUtils.mezclarLista(DRAG_DATA.reinas).slice(0, 4);
+        DragUtils.renderizarEn("#reinas-grid", reinasDestacadas, plantillaReina);
+        DragUtils.renderizarEn("#episodios-preview", DRAG_DATA.episodios, plantillaEpisodio);
+        DragUtils.renderizarEn("#partners-grid", DRAG_DATA.partners, plantillaPartner);
+    });
+})();

@@ -1,36 +1,36 @@
 (() => {
-    const TEASER_MAX_SECONDS = 10;
-    const SLIDE_DURATIONS_MS = [6000, 10000]; // 6s banner, 10s teaser
+  const TEASER_MAX_SECONDS = 10;
+  const SLIDE_DURATIONS_MS = [6000, 10000]; // 6s banner, 10s teaser
 
-    const DRAG_HERO_MEDIA = {
-        bannerSrc: "assets/hero-key-art.jpg",
-        bannerAlt: "+57 Drag Colombia — Escenario y arte oficial",
-        logoSrc: "assets/Logo_+57_Drag_Colombia.jpeg",
-        logoAlt: "Emblema +57 Drag Colombia",
-        kicker: "TEMPORADA INAUGURAL · MARZO / ABRIL 2027",
-        headline: 'Un reality de <span>drag</span><br />con <span>sello colombiano</span>',
-        tagline:
-            "Arte escénico, moda de alta costura y el orgullo de nuestras regiones reunidos bajo una misma corona dorada.",
-        teaserSrc: "assets/DragVideo.mp4",
-        teaserPoster: "assets/hero-key-art.jpg",
-        liveUrl: "https://www.youtube.com/@57DragColombia",
-        liveLabel: "EN DIRECTO / PRÓXIMAMENTE",
-    };
+  const DRAG_HERO_MEDIA = {
+    bannerSrc: "assets/hero-key-art.jpg",
+    bannerAlt: "+57 Drag Colombia — Escenario y arte oficial",
+    logoSrc: "assets/Logo_+57_Drag_Colombia.jpeg",
+    logoAlt: "Emblema +57 Drag Colombia",
+    kicker: "PRÓXIMAMENTE",
+    headline: 'Un reality de <span>drag</span><br />con <span>sello colombiano</span>',
+    tagline:
+      "Arte escénico, moda de alta costura y el orgullo de nuestras regiones reunidos bajo una misma corona dorada.",
+    teaserSrc: "assets/DragVideo.mp4",
+    teaserPoster: "assets/hero-key-art.jpg",
+    liveUrl: "https://www.youtube.com/@57DragColombia",
+    liveLabel: "EN DIRECTO / PRÓXIMAMENTE",
+  };
 
-    function renderNavbar() {
-        const host = document.getElementById("drag-navbar");
-        if (!host) return;
+  function renderNavbar() {
+    const host = document.getElementById("drag-navbar");
+    if (!host) return;
 
-        const currentPage = window.location.pathname.split("/").pop() || "index.html";
-        const navItems = [
-            { label: "Inicio", href: "index.html" },
-            { label: "Reinas", href: "DragReinas.html" },
-            { label: "Episodios", href: "DragEpisodios.html" },
-            { label: "Partners", href: "DragPartners.html" },
-            { label: "Acerca de", href: "DragAcercaDe.html" },
-        ];
+    const currentPage = window.location.pathname.split("/").pop() || "index.html";
+    const navItems = [
+      { label: "Inicio", href: "index.html" },
+      { label: "Reinas", href: "DragReinas.html" },
+      { label: "Episodios", href: "DragEpisodios.html" },
+      { label: "Partners", href: "DragPartners.html" },
+      { label: "Acerca de", href: "DragAcercaDe.html" },
+    ];
 
-        host.innerHTML = `
+    host.innerHTML = `
       <div class="drag-container drag-nav-inner">
         <a href="index.html" class="drag-brand" aria-label="+57 Drag Colombia Inicio">
           <img
@@ -58,9 +58,9 @@
         <nav class="drag-nav-menu" aria-label="Navegación principal">
           <ul class="drag-nav-list">
             ${navItems
-                .map((item) => {
-                    const isActive = currentPage === item.href;
-                    return `
+        .map((item) => {
+          const isActive = currentPage === item.href;
+          return `
                   <li>
                     <a
                       href="${item.href}"
@@ -70,8 +70,8 @@
                     </a>
                   </li>
                 `;
-                })
-                .join("")}
+        })
+        .join("")}
           </ul>
 
           <a
@@ -87,22 +87,22 @@
       </div>
     `;
 
-        const toggle = host.querySelector(".drag-nav-toggle");
-        const menu = host.querySelector(".drag-nav-menu");
-        toggle?.addEventListener("click", () => {
-            const isOpen = menu?.classList.toggle("is-open");
-            toggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
-        });
-    }
+    const toggle = host.querySelector(".drag-nav-toggle");
+    const menu = host.querySelector(".drag-nav-menu");
+    toggle?.addEventListener("click", () => {
+      const isOpen = menu?.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+    });
+  }
 
-    function renderHeroSlider() {
-        const host = document.getElementById("hero-slider");
-        if (!host) return;
+  function renderHeroSlider() {
+    const host = document.getElementById("hero-slider");
+    if (!host) return;
 
-        const slides = [
-            {
-                id: "banner",
-                html: `
+    const slides = [
+      {
+        id: "banner",
+        html: `
           <div class="drag-hero-stage">
             <img
               src="${DRAG_HERO_MEDIA.bannerSrc}"
@@ -136,10 +136,10 @@
             </div>
           </div>
         `,
-            },
-            {
-                id: "teaser",
-                html: `
+      },
+      {
+        id: "teaser",
+        html: `
           <div class="drag-hero-stage" style="min-height: clamp(320px, 52vw, 560px);">
             <video
               src="${DRAG_HERO_MEDIA.teaserSrc}"
@@ -155,31 +155,31 @@
             </button>
           </div>
         `,
-            },
-        ];
+      },
+    ];
 
-        let activeIndex = 0;
-        let autoSlideTimer = null;
+    let activeIndex = 0;
+    let autoSlideTimer = null;
 
-        host.innerHTML = `
+    host.innerHTML = `
       <div class="drag-slider">
         <div class="drag-slider-track">
           ${slides
-                .map(
-                    (slide, idx) => `
+        .map(
+          (slide, idx) => `
                 <article class="drag-slide ${idx === 0 ? "is-active" : ""}">
                   ${slide.html}
                 </article>
               `
-                )
-                .join("")}
+        )
+        .join("")}
         </div>
 
         <div class="drag-slider-controls">
           <div class="drag-slider-bars" role="tablist" aria-label="Seleccionar diapositiva">
             ${slides
-                .map(
-                    (_, idx) => `
+        .map(
+          (_, idx) => `
                   <button
                     type="button"
                     class="drag-slider-bar ${idx === 0 ? "is-active" : ""}"
@@ -187,8 +187,8 @@
                     data-slide-to="${idx}"
                   ></button>
                 `
-                )
-                .join("")}
+        )
+        .join("")}
           </div>
 
           <button type="button" class="drag-nav-arrow" data-action="prev" aria-label="Anterior">
@@ -201,104 +201,104 @@
       </div>
     `;
 
-        const slideEls = Array.from(host.querySelectorAll(".drag-slide"));
-        const barEls = Array.from(host.querySelectorAll(".drag-slider-bar"));
-        const video = host.querySelector("video");
-        const muteBtn = host.querySelector('[data-action="toggle-mute"]');
+    const slideEls = Array.from(host.querySelectorAll(".drag-slide"));
+    const barEls = Array.from(host.querySelectorAll(".drag-slider-bar"));
+    const video = host.querySelector("video");
+    const muteBtn = host.querySelector('[data-action="toggle-mute"]');
 
-        function isUnmutedTeaserPlaying() {
-            return Boolean(video && activeIndex === 1 && !video.muted && !video.paused);
-        }
-
-        function stopAutoSlide() {
-            if (autoSlideTimer !== null) {
-                window.clearTimeout(autoSlideTimer);
-                autoSlideTimer = null;
-            }
-        }
-
-        function startAutoSlide() {
-            stopAutoSlide();
-            if (isUnmutedTeaserPlaying()) return;
-            const delay = SLIDE_DURATIONS_MS[activeIndex] ?? 6000;
-            autoSlideTimer = window.setTimeout(() => {
-                if (isUnmutedTeaserPlaying()) return;
-                setSlide(activeIndex + 1, false);
-            }, delay);
-        }
-
-        function handleTeaserTimeLimit() {
-            if (!video || activeIndex !== 1) return;
-            if (video.currentTime >= TEASER_MAX_SECONDS) {
-                video.pause();
-                video.currentTime = 0;
-                video.muted = true;
-                if (muteBtn) muteBtn.textContent = "Activar sonido";
-                startAutoSlide();
-            }
-        }
-
-        video?.addEventListener("timeupdate", handleTeaserTimeLimit);
-
-        function setSlide(index, resetTimer = true) {
-            activeIndex = (index + slideEls.length) % slideEls.length;
-            slideEls.forEach((el, i) => el.classList.toggle("is-active", i === activeIndex));
-            barEls.forEach((el, i) => el.classList.toggle("is-active", i === activeIndex));
-
-            if (video) {
-                if (activeIndex === 1) {
-                    video.currentTime = 0;
-                    video.play().catch(() => { });
-                } else {
-                    video.pause();
-                    video.muted = true;
-                    if (muteBtn) muteBtn.textContent = "Activar sonido";
-                }
-            }
-
-            if (resetTimer) {
-                startAutoSlide();
-            } else {
-                startAutoSlide();
-            }
-        }
-
-        host.querySelector('[data-action="prev"]')?.addEventListener("click", (e) => {
-            e.preventDefault();
-            setSlide(activeIndex - 1);
-        });
-
-        host.querySelector('[data-action="next"]')?.addEventListener("click", (e) => {
-            e.preventDefault();
-            setSlide(activeIndex + 1);
-        });
-
-        barEls.forEach((bar) => {
-            bar.addEventListener("click", () => {
-                setSlide(Number(bar.dataset.slideTo));
-            });
-        });
-
-        host.querySelector('[data-action="open-teaser"]')?.addEventListener("click", () => {
-            setSlide(1);
-        });
-
-        muteBtn?.addEventListener("click", () => {
-            if (!video) return;
-            video.muted = !video.muted;
-            muteBtn.textContent = video.muted ? "Activar sonido" : "Silenciar";
-            if (video.muted) {
-                startAutoSlide();
-            } else {
-                stopAutoSlide();
-            }
-        });
-
-        startAutoSlide();
+    function isUnmutedTeaserPlaying() {
+      return Boolean(video && activeIndex === 1 && !video.muted && !video.paused);
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-        renderNavbar();
-        renderHeroSlider();
+    function stopAutoSlide() {
+      if (autoSlideTimer !== null) {
+        window.clearTimeout(autoSlideTimer);
+        autoSlideTimer = null;
+      }
+    }
+
+    function startAutoSlide() {
+      stopAutoSlide();
+      if (isUnmutedTeaserPlaying()) return;
+      const delay = SLIDE_DURATIONS_MS[activeIndex] ?? 6000;
+      autoSlideTimer = window.setTimeout(() => {
+        if (isUnmutedTeaserPlaying()) return;
+        setSlide(activeIndex + 1, false);
+      }, delay);
+    }
+
+    function handleTeaserTimeLimit() {
+      if (!video || activeIndex !== 1) return;
+      if (video.currentTime >= TEASER_MAX_SECONDS) {
+        video.pause();
+        video.currentTime = 0;
+        video.muted = true;
+        if (muteBtn) muteBtn.textContent = "Activar sonido";
+        startAutoSlide();
+      }
+    }
+
+    video?.addEventListener("timeupdate", handleTeaserTimeLimit);
+
+    function setSlide(index, resetTimer = true) {
+      activeIndex = (index + slideEls.length) % slideEls.length;
+      slideEls.forEach((el, i) => el.classList.toggle("is-active", i === activeIndex));
+      barEls.forEach((el, i) => el.classList.toggle("is-active", i === activeIndex));
+
+      if (video) {
+        if (activeIndex === 1) {
+          video.currentTime = 0;
+          video.play().catch(() => { });
+        } else {
+          video.pause();
+          video.muted = true;
+          if (muteBtn) muteBtn.textContent = "Activar sonido";
+        }
+      }
+
+      if (resetTimer) {
+        startAutoSlide();
+      } else {
+        startAutoSlide();
+      }
+    }
+
+    host.querySelector('[data-action="prev"]')?.addEventListener("click", (e) => {
+      e.preventDefault();
+      setSlide(activeIndex - 1);
     });
+
+    host.querySelector('[data-action="next"]')?.addEventListener("click", (e) => {
+      e.preventDefault();
+      setSlide(activeIndex + 1);
+    });
+
+    barEls.forEach((bar) => {
+      bar.addEventListener("click", () => {
+        setSlide(Number(bar.dataset.slideTo));
+      });
+    });
+
+    host.querySelector('[data-action="open-teaser"]')?.addEventListener("click", () => {
+      setSlide(1);
+    });
+
+    muteBtn?.addEventListener("click", () => {
+      if (!video) return;
+      video.muted = !video.muted;
+      muteBtn.textContent = video.muted ? "Activar sonido" : "Silenciar";
+      if (video.muted) {
+        startAutoSlide();
+      } else {
+        stopAutoSlide();
+      }
+    });
+
+    startAutoSlide();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderNavbar();
+    renderHeroSlider();
+  });
 })();

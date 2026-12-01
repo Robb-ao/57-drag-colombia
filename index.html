@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,800&family=Raleway:wght@400;600;700&family=Source+Code+Pro:wght@500&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
   <link rel="stylesheet" href="css/DragStyles.css" />
 </head>
+
 <body>
   <header id="drag-navbar"></header>
 
@@ -24,47 +25,42 @@
     <section id="reinas" class="drag-section drag-container">
       <div class="drag-section-header">
         <div>
-          <h2 class="t-headline-lg drag-section-title">Reinas</h2>
-          <p class="drag-section-lead">
-            Talento escénico, moda y orgullo regional en la temporada inaugural.
-          </p>
+          <h2 class="t-headline-lg drag-section-title">Reinas primera temporada</h2>
         </div>
         <a href="DragReinas.html" class="drag-view-all t-label-lg">Ver todas &rarr;</a>
       </div>
-      <div id="reinas-grid" class="drag-grid drag-grid-4"></div>
+      <div id="reinas-slider" class="drag-reinas-slider" aria-label="Carrusel de reinas primera temporada"></div>
     </section>
 
     <section id="episodios" class="drag-section drag-container">
       <div class="drag-section-header">
         <div>
           <h2 class="t-headline-lg drag-section-title">Episodios</h2>
-          <p class="drag-section-lead">
-            Pasarelas, retos y momentos clave de cada entrega.
-          </p>
         </div>
-        <a href="DragEpisodios.html" class="drag-view-all t-label-lg">Ver todos &rarr;</a>
       </div>
-      <div id="episodios-preview"></div>
+      <div id="episodios-preview">
+        <p class="drag-proximamente">Próximamente</p>
+      </div>
     </section>
 
     <section id="partners" class="drag-section drag-container">
       <div class="drag-section-header">
         <div>
-          <h2 class="t-headline-lg drag-section-title">Partners</h2>
-          <p class="drag-section-lead">
-            Marcas, aliados y creadores que impulsan +57 Drag Colombia.
-          </p>
+          <h2 class="t-headline-lg drag-section-title">Patrocinadores</h2>
         </div>
-        <a href="DragPartners.html" class="drag-view-all t-label-lg">Ver todos &rarr;</a>
+        <a href="DragPartners.html" class="drag-view-all t-label-lg">VIEW ALL &rarr;</a>
       </div>
-      <div id="partners-grid" class="drag-grid drag-grid-2"></div>
+      <div id="partners-grid" class="drag-sponsors-marquee" aria-label="Patrocinadores"></div>
     </section>
   </main>
 
-  <footer id="drag-footer"></footer>
+  <div id="drag-footer-mount"></div>
 
-  <script src="js/DragNavHero.js" defer></script>
-  <script src="js/DragUtils.js" defer></script>
-  <script src="js/DragCard.js" defer></script>
+  <script src="js/DragUtils.js"></script>
+  <script src="js/DragFooter.js"></script>
+  <script src="js/reinas-data.js"></script>
+  <script src="js/DragCard.js"></script>
+  <script src="js/DragNavHero.js"></script>
 </body>
+
 </html>
